@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {assess} from '../src/utils/risk.js';
+test('missing readings do not trigger flags',()=>assert.deepEqual(assess(null,null),[]));test('heat and UV flags',()=>assert.equal(assess({feelsLike:35,uvIndex:5},null).length,2));test('profile sensitivity',()=>assert.equal(assess(null,{us_aqi:80},{medicalConditions:['asthma']}).length,1));test('missing pollen not positive',()=>assert.deepEqual(assess(null,{pollen:{grass:null}},{allergies:['pollen']}),[]));

@@ -1,0 +1,2 @@
+import {auth} from './firebase';
+export async function healthApi(path,method='GET',body){const user=auth.currentUser;if(!user)throw Error('Sign in first');const token=await user.getIdToken();const r=await fetch(`${import.meta.env.VITE_API_URL||'http://localhost:3001'}/api/${path}`,{method,headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw Error('Health storage unavailable or request rejected. Check backend setup.');return r.json();}

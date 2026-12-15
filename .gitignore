@@ -1,0 +1,49 @@
+node_modules/
+dist/
+target/
+.env
+.env.local
+*.db
+*.db-*
+*service-account*.json
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase credentials and secrets
+*service-account*.json
+*firebase-adminsdk*.json
+secrets/
+Airsense-Secrets/
+
+# SQLite database files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+data/
+
+# Build files
+dist/
+build/
+target/
+*.class
+*.jar
+
+# Logs
+*.log
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
