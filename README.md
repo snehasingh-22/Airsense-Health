@@ -40,3 +40,46 @@ Firebase verified ID token -> Express verifies token and derives UID -> loopback
 
 ## Verification
 Performed in authoring environment: parsed all frontend JS/JSX, Node backend syntax check, Java source compilation (JDK 21), four risk rule unit tests. Full npm build, Maven dependency resolution, Firebase credentials, live APIs and end-to-end browser testing were not verified here. Run `npm run build` in frontend and `node --test tests/risk.test.js`. Check login, profile save/reload, two-account isolation, air quality city switching, offline recovery, risk history save/delete, symptom red flags, mobile layout and browser notification permission. Backend `/health` confirms process only, not database connectivity. Deployment is not performed; this is a local development prototype.
+
+## LLM-Powered Environmental Health Guidance
+
+Airsense Health integrates Google Gemini to generate personalized
+environmental health guidance based on weather conditions, air
+quality and selected user health information.
+
+### Key Features
+
+- Gemini API integration through a Node.js backend.
+- Context engineering and data minimization.
+- Structured JSON responses with schema validation.
+- Hybrid rule-based and LLM-powered risk assessment.
+- Server-side recalculation of environmental risk alerts.
+- Prompt-based safety guardrails to discourage diagnosis
+  and medication recommendations.
+- Firebase-authenticated API endpoints and request cooldown.
+- Graceful fallback to rule-based guidance when AI is unavailable.
+
+### Testing and Evaluation
+
+The LLM integration includes unit tests and evaluation scenarios
+covering:
+
+- Air pollution and asthma.
+- Extreme heat exposure.
+- Missing environmental data.
+- Medication recommendation restrictions.
+
+### AI Technology Stack
+
+- Google Gemini API
+- Node.js and Express.js
+- React.js
+- Firebase Authentication
+- Prompt and Context Engineering
+- Structured Output Validation
+
+### Limitations
+
+Environmental readings are client-supplied. AI-generated guidance
+is educational and is not clinically validated. It does not replace
+professional medical advice.
